@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Folio · Biblioteka lokalna</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="wrap">
+      <b
+        ><svg width="32" height="32" viewBox="0 0 32 32">
+          <path
+            fill="#dbeabc"
+            d="M1 3Q13 3 15 9V30Q12 25 1 25ZM17 9Q22 3 31 3V25Q21 25 17 30Z"
+          /></svg
+        >Folio</b
+      ><span>Asystent dokumentów</span><small>● &nbsp; Tryb lokalny</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside>
+      <div class="line">
+        <h2>Biblioteka</h2>
+        <strong id="count">0</strong>
+      </div>
+      <button id="pick">＋ Dodaj dokument</button
+      ><input id="file" type="file" hidden accept=".txt,.md,.pdf" /><small
+        >PDF z tekstem, MD, TXT · do 2 MB</small
+      >
+      <div id="docs"></div>
+      <button id="demo">Wczytaj 3 przykłady</button>
+      <p>Przykłady zawierają fikcyjne procedury finansowe.</p>
+      <details>
+        <summary>Jak uruchomić AI?</summary>
+        <p>Zainstaluj Ollamę i wpisz w PowerShell kolejno</p>
+        <code>ollama pull qwen2.5:3b</code
+        ><code>ollama pull embeddinggemma</code>
+        <p>
+          Następnie wybierz „Lokalne AI”. Pierwsze pytanie może potrwać dłużej.
+        </p>
+      </details>
+    </aside>
+    <article>
+      <label>PRACOWNIA &nbsp; / &nbsp; 01</label>
+      <h1>Zapytaj o dokumenty</h1>
+      <section>
+        <textarea
+          id="q"
+          maxlength="500"
+          aria-label="Pytanie"
+          placeholder="O co chcesz zapytać?"
+        ></textarea>
+        <div class="line">
+          <select id="mode" aria-label="Tryb">
+            <option value="search">Wyszukiwanie</option>
+            <option value="ai">Lokalne AI</option></select
+          ><button id="send">Szukaj ↗</button>
+        </div>
+      </section>
+      <div id="examples">
+        <button>Potwierdzenia FX</button><button>Odchylenie NAV</button
+        ><button>Wpłaty Cash</button>
+      </div>
+      <p role="status" id="msg">
+        Wczytaj przykłady lub dodaj własny plik. Wyszukiwanie działa bez modelu.
+      </p>
+      <div id="results"></div>
+    </article>
+  </main>
+  <script src="app.js"></script>
+</html>
